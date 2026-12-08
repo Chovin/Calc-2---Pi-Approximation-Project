@@ -22,10 +22,14 @@ export class IntegrationProblem {
     evaluateFunction,
     functionLatex,
     // note, I think we need these to be preadjusted to include the resultMult
-    evaluateDerivative2ndFunction,
+    // wait, just mult afterwards
+    // also, save time, just manually add K for now
+    evaluateDerivative2ndFunction = (x) => {throw new IntegrationProblemError(id, 'evaluateDerivative2ndFunction not provided')},
     derivative2ndFunctionLatex,
-    evaluateDerivative4thFunction,
+    k2nd,
+    evaluateDerivative4thFunction = (x) => {throw new IntegrationProblemError(id, 'evaluateDerivative4thFunction not provided')},
     derivative4thFunctionLatex,
+    k4th,
     intervalA,
     intervalB,
     exactAnswer,
@@ -47,11 +51,13 @@ export class IntegrationProblem {
       yRangeOverride = [...yRangeOverride]
     } catch {}
 
+    const evaluatedAtEndpoints = [evaluateFunction(intervalA), evaluateFunction(intervalB)]
+
     Object.assign(this, {
       id, displayName, evaluateFunction, functionLatex,
       evaluateDerivative2ndFunction, derivative2ndFunctionLatex,
       evaluateDerivative4thFunction, derivative4thFunctionLatex,
-      intervalA, intervalB,
+      intervalA, intervalB, evaluatedAtEndpoints,
       exactAnswer, exactAnswerLatex, 
       resultMult, resultLatex, yRangeOverride
     })
@@ -97,11 +103,6 @@ export class IntegrationProblem {
   // gives the exact result as scaled to the optional mult
   getExactResult() {
     return this.scaleToResult(this.exactAnswer)
-  }
-
-  // evals the function at the endpoints to look for inf later
-  evalAtEndpoints() {
-    return [this.intervalA, this.intervalB].map(this.evaluateFunction)
   }
 }
 
