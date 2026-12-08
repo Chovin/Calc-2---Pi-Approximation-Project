@@ -1,0 +1,119 @@
+/**
+ * A definite intrgral to approx: a function, an interval, and the given exact answer
+ * 
+ * Constructor fields:
+ *  id, displayName                identifiers in menus / URLs
+ *  evaluateFunction               (x) => y
+ *  functionLatex                  LaTeX for f(x)
+ *  evaluateDerivative2ndFunction  (x) => y
+ *  derivative2ndFunctionLatex     LaTeX for f''(x)
+ *  evaluateDerivative4thFunction  (x) => y
+ *  derivative4thFunctionLatex     LaTeX for f''''(x)
+ *  intervalA/B                    interval [a, b] with a < b at which to calc the integral
+ *  exactAnswer                    true value of the integral
+ *  exactAnswerLatex               LaTeX representing the true answer
+ *  resultMult                     optional, default 1: the answer shown is integral * resultMult
+ *  resultLatex                    optional: adjusted LaTeX representing the answer shown
+ *  yRangeOverride                 optional: [min, max] override for plotting functions that blow up
+ */
+export class IntegrationProblem {
+  constructor({
+    id, displayName,
+    evaluateFunction,
+    functionLatex,
+    // note, I think we need these to be preadjusted to include the resultMult
+    evaluateDerivative2ndFunction,
+    derivative2ndFunctionLatex,
+    evaluateDerivative4thFunction,
+    derivative4thFunctionLatex,
+    intervalA,
+    intervalB,
+    exactAnswer,
+    exactAnswerLatex,
+    resultMult = 1,
+    resultLatex = '',
+    yRangeOverride = null,
+  }) {
+    if ([evaluateFunction, evaluateDerivative2ndFunction, evaluateDerivative4thFunction].some(f => typeof f !== 'function')) {
+      throw new IntegrationProblemError(id, 'evaluationFunction and its derivatives must be functions')
+    }
+    if (!Number.isFinite(intervalA) || !Number.isFinite(intervalB) || intervalA >= intervalB) {
+      throw new IntegrationProblemError(id, 'interval [A, B] need finite bounds and A < B')
+    }
+    if (!Number.isFinite(exactAnswer)) {
+      throw new IntegrationProblemError(id, 'exact answer must be a finite number. Stop trying to break it.')
+    }
+    try {
+      yRangeOverride = [...yRangeOverride]
+    } catch {}
+
+    Object.assign(this, {
+      id, displayName, evaluateFunction, functionLatex,
+      evaluateDerivative2ndFunction, derivative2ndFunctionLatex,
+      evaluateDerivative4thFunction, derivative4thFunctionLatex,
+      intervalA, intervalB,
+      exactAnswer, exactAnswerLatex, 
+      resultMult, resultLatex, yRangeOverride
+    })
+    Object.freeze(this)
+  }
+
+  // ΔX
+  getDeltaX(n) {
+    // could memoize
+    return (this.intervalB - this.intervalA) / n
+  }
+
+  // Xi
+  getXi(i, n) {
+    return this.intervalA + i * this.getDeltaX(n)
+  }
+
+  // -- convenience --
+
+  // Xi-1 ... this ... Xi
+  // (a + iΔX + a + (i-1)ΔX) / 2
+  // (2a + ΔX(2i - 1)) / 2
+  // a + ΔX(i - .5)
+  getXiMidX(i, n) {
+    return this.getXi(i - .5, n)
+  }
+
+  get2Xi(i, n) {
+    return this.getXi(2 * i, n)
+  }
+  
+  get2Xi_1(i, n) {
+    return this.getXi(2 * i - 1, n)
+  }
+
+  // --             --
+
+  // scales to the optional mult for result display.
+  scaleToResult(value) {
+    return this.resultMult * value
+  }
+
+  // gives the exact result as scaled to the optional mult
+  getExactResult() {
+    return this.scaleToResult(this.exactAnswer)
+  }
+
+  // evals the function at the endpoints to look for inf later
+  evalAtEndpoints() {
+    return [this.intervalA, this.intervalB].map(this.evaluateFunction)
+  }
+}
+
+class IntegrationProblemError extends Error {
+  constructor(problemOrID, msg, options) {
+    const problem = problemOrID?.id && problemOrID || {id: problemOrID}
+    msg = `IntegrationProblem ${problem.id}: ${msg}`
+
+    super(msg, options)
+
+    this.name = this.constructor.name
+
+    this.problem = problem
+  }
+}
