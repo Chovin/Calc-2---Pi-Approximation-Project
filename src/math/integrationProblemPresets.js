@@ -9,10 +9,10 @@ export const semicircleProblem = new IntegrationProblem({
   functionLatex: String.raw`\sqrt{1-x^2}`,
   evaluateDerivative2ndFunction: (x) => -Math.pow(1 - x * x, -1.5),
   derivative2ndFunctionLatex: String.raw`-\frac{1}{(1-x^2)^{3/2}}`,
-  k2nd: Number.INFINITY, // f''(x) -> infinity as x -> ±1, so K is infinite.
+  k2nd: Infinity, // f''(x) -> infinity as x -> ±1, so K is infinite.
   evaluateDerivative4thFunction: (x) => -(3 + 12 * x * x) * Math.pow(1 - x * x, -3.5),
   derivative4thFunctionLatex: String.raw`-\frac{3+12x^2}{(1-x^2)^{7/2}}`,
-  k4th: Number.INFINITY, // f''''(x) -> infinity as x -> ±1, so K is infinite.
+  k4th: Infinity, // f''''(x) -> infinity as x -> ±1, so K is infinite.
   intervalA: -1,
   intervalB: 1,
   exactAnswer: Math.PI / 2,
@@ -63,10 +63,10 @@ export const squareRootProblem = new IntegrationProblem({
   functionLatex: String.raw`\sqrt{x}`,
   evaluateDerivative2ndFunction: (x) => -0.25 * Math.pow(x, -1.5),
   derivative2ndFunctionLatex: String.raw`-\frac{1}{4x^{3/2}}`,
-  k2nd: Math.INFINITY, // f''(x) -> infinity as x -> 0, so K is infinite.
+  k2nd: Infinity, // f''(x) -> infinity as x -> 0, so K is infinite.
   evaluateDerivative4thFunction: (x) => -(15 / 16) * Math.pow(x, -3.5),
   derivative4thFunctionLatex: String.raw`-\frac{15}{16x^{7/2}}`,
-  k4th: Math.INFINITY, // f''''(x) -> infinity as x -> 0, so K is infinite.
+  k4th: Infinity, // f''''(x) -> infinity as x -> 0, so K is infinite.
   intervalA: 0,
   intervalB: 1,
   exactAnswer: 2/3,
@@ -81,10 +81,10 @@ export const inverseSquareRootProblem = new IntegrationProblem({
   functionLatex: String.raw`\frac{1}{\sqrt{x}}`,
   evaluateDerivative2ndFunction: (x) => 0.75 * Math.pow(x, -2.5),
   derivative2ndFunctionLatex: String.raw`\frac{3}{4x^{5/2}}`,
-  k2nd: Math.INFINITY, // f''(x) -> infinity as x -> 0, so K is infinite.
+  k2nd: Infinity, // f''(x) -> infinity as x -> 0, so K is infinite.
   evaluateDerivative4thFunction: (x) => (105 / 16) * Math.pow(x, -4.5),
   derivative4thFunctionLatex: String.raw`\frac{105}{16x^{9/2}}`,
-  k4th: Math.INFINITY, // f''''(x) -> infinity as x -> 0, so K is infinite.
+  k4th: Infinity, // f''''(x) -> infinity as x -> 0, so K is infinite.
   intervalA: 0,
   intervalB: 1,
   exactAnswer: 2,

@@ -1,8 +1,31 @@
-# Vue 3 + Vite
+# Estimating π with Calculus (Calc II project, part 5)
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A scroll-snap slide deck: semicircle → Midpoint → Trapezoidal → Simpson's → results table →
+error-vs-n plot with error slider → theory → a twist.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Run
+```bash
+npm install
+npm run dev            # dev server with live reload
+npm run build          # normal site in dist/ (GitHub Pages / Cloudflare Pages)
+npm run build:offline  # ONE html file in dist-offline/ for presenting while offline
+```
+
+## Presenting
+← → / Space / PageUp / PageDown navigate · Home / End · F fullscreen · T light/dark.
+The n slider (bottom bar) is shared by slides 2–8. Tick buttons jump to 10 / 50 / 100 / 500.
+
+## Layout
+```
+src/math/        pure math, no Vue (IntegrationProblem, methods, error bounds, plot paths)
+src/store.js     shared slider state + everything precomputed once
+src/equations.js LaTeX builders with live numbers (pure)
+src/slides/      one component per slide (MethodSlide is reused for all three methods)
+src/components/  IntegralPlot, ErrorPlot, DerivativePlot, MathEquation, ControlBar
+```
+To present a different integral, change the single `problem` line in `src/store.js`
+(slides are worded for π though).
+
 
 ## LaTeX notes
 

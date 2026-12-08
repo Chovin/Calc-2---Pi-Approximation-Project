@@ -7,11 +7,11 @@
  *  functionLatex             LaTeX representation of the approximation formula
  *  errorBoundsFunction       (IntegrationProblem, absoluteError) => error bounds function. returns n which guaranteed approximation is within error bounds
  *  errorBoundsFunctionLatex  LaTeX representation of the error bounds formula
- *  canEvaluate               (n) => boolean indicating if the method can be evaluated with n
- *  cantEvaluateReason        optional: reason why the method cannot be evaluated with n
+ *  getCantEvaluateReason     optional (problem, n) => string | null. A string is the reason this method
+ *                            can't run on that problem with that n. null means it can.
  */
 
-class ApproximateIntegrationMethod {
+export class ApproximateIntegrationMethod {
   constructor({
     id,
     displayName,
@@ -32,7 +32,7 @@ class ApproximateIntegrationMethod {
     const checkAndEvaluate = (p, n) => {
       const cantEvaluateReason = getCantEvaluateReason(p, n)
       if (cantEvaluateReason) {
-        throw new ApproximateIntegrationMethodError(id, `cannot evaluate with n = ${n}: ${cantEvaluateReason}`)
+        throw new ApproximateIntegrationMethodCantEvaluateError(id, n, cantEvaluateReason)
       }
       return justEvaluate(p, n)
     }
@@ -47,7 +47,7 @@ class ApproximateIntegrationMethod {
   }
 }
 
-class ApproximateIntegrationMethodError extends Error {
+export class ApproximateIntegrationMethodError extends Error {
   constructor(methodOrID, msg, options) {
     const method = methodOrID?.id && methodOrID || {id: methodOrID}
     msg = `ApproximateIntegrationMethod ${method.id}: ${msg}`
@@ -57,10 +57,11 @@ class ApproximateIntegrationMethodError extends Error {
   }
 }
 
-class ApproximateIntegrationMethodCantEvaluateError extends ApproximateIntegrationMethodError {
-  constructor(method, n, options) {
-    const msg = `ApproximateIntegrationMethodCantEvaluateError ${method.id} (on n = ${n}): ${method.cantEvaluateReason || 'no reason given'}`
-    super(method, msg, options)
+export class ApproximateIntegrationMethodCantEvaluateError extends ApproximateIntegrationMethodError {
+  constructor(methodOrID, n, reason, options) {
+    super(methodOrID, `cannot evaluate with n = ${n}: ${reason || 'no reason given'}`, options)
     this.name = this.constructor.name
+    this.n = n
+    this.reason = reason
   }
 }

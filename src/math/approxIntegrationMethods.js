@@ -1,4 +1,4 @@
-import { ApproxIntegrationMethod } from './ApproximateIntegrationMethod.js'
+import { ApproximateIntegrationMethod } from './ApproximateIntegrationMethod.js'
 
 /**
  * Returns curried function that computes the smallest n (not yet rounded)
@@ -18,7 +18,7 @@ import { ApproxIntegrationMethod } from './ApproximateIntegrationMethod.js'
  */
 function errorBoundsTemplate(kChoice, topExp, mult, botExp) {
   return (p, error) => {
-    absError = Math.abs(error) / p.resultMult
+    const absError = Math.abs(error) / Math.abs(p.resultMult)
     if (absError <= 0) return Infinity
     const k = p[kChoice]
     // actually not needed
@@ -30,7 +30,7 @@ function errorBoundsTemplate(kChoice, topExp, mult, botExp) {
 }
 
 export const METHODS = {
-  midpoint: new ApproxIntegrationMethod({
+  midpoint: new ApproximateIntegrationMethod({
     id: 'midpoint',
     displayName: 'Midpoint Rule',
     evaluateFunction: (p, n) => {
@@ -44,7 +44,7 @@ export const METHODS = {
     errorBoundsFunction: errorBoundsTemplate('k2nd', 3, 24, 2),
     errorBoundsFunctionLatex: String.raw`|E_M| \le \frac{K(b-a)^3}{24n^2}, \quad \text{where } |f''(x)| \le K \text{ for all } x \in [a, b]`,
   }),
-  trapezoidal: new ApproxIntegrationMethod({
+  trapezoidal: new ApproximateIntegrationMethod({
     id: 'trapezoidal',
     displayName: 'Trapezoidal Rule',
     getCantEvaluateReason: (p,n) => p.evaluatedAtEndpoints.some(v => !Number.isFinite(v)) ? 'Trapezoidal rule requires f(x) to be finite at the endpoints'
@@ -64,7 +64,7 @@ export const METHODS = {
     errorBoundsFunction: errorBoundsTemplate('k2nd', 3, 12, 2),
     errorBoundsFunctionLatex: String.raw`|E_T| \le \frac{K(b-a)^3}{12n^2}, \quad \text{where } |f''(x)| \le K \text{ for all } x \in [a, b]`
   }),
-  simpsons: new ApproxIntegrationMethod({
+  simpsons: new ApproximateIntegrationMethod({
     id: 'simpsons',
     displayName: 'Simpson\'s Rule',
     getCantEvaluateReason: (p,n) => n % 2 !== 0 ? 'Simpson\'s rule requires n to be even' 

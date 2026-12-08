@@ -16,7 +16,7 @@ export function computeApproxIntegral(problem, methodName, n) {
   // to catch over/underestimate
   const signedError = scaledApprox - problem.getExactResult()
   const absError = Math.abs(signedError)
-  const errorRatio = absError / problem.getExactResult()
+  const errorRatio = absError / Math.abs(problem.getExactResult())
   const errorPercentage = errorRatio * 100
   return {
     approx,
@@ -55,6 +55,31 @@ export function computeConvergenceOrder(problem, methodName, n) {
 
 // ---------- error curve (for the error-vs-n plot) ----------
 
+/**
+ * Smallest n the textbook error bound GUARANTEES is within `|error|` 
+ * (bound formula solved for n, rounded up, then stepped up until 
+ * the method accepts it. (for example n for Simpson needs to be even).
+ * Returns Infinity when the bound guarantees nothing (K is Infinity, or error is 0).
+ * 
+ * @param {IntegrationProblem} problem
+ * @param {string} methodName 
+ * @param {number} error - the error to beat
+ * @returns {number} - the smallest n the textbook error bound GUARANTEES is within `|error|`. Infinity when the bound guarantees nothing (K is Infinity, or error is 0).
+ */
+export function computeGuaranteedN(problem, methodName, error) {
+  const method = METHODS[methodName]
+  const unroundedN = method.errorBoundsFunction(problem, Math.abs(error))
+  if (!Number.isFinite(unroundedN)) return Infinity
+  let n = Math.max(1, Math.ceil(unroundedN))
+  // bump it up a few times until the method accepts it.
+  // only need to try a few times, sinceeeee I'm too lazy to generalize it
+  // to all possible methods and the only reason a now for it failing would 
+  // be Simpson's needing odd n, and we can just bump it up to the next even number.
+  // if bumping doesn 't work, we'll call it "no n guarantees it" and return Infinity.
+  for (let attempt = 0; attempt < 4 && method.getCantEvaluateReason(problem, n); attempt++) n++
+  return method.getCantEvaluateReason(problem, n) ? Infinity : n
+}
+
 /** 
  * returns `pointCount` log-spaced EVEN integers (n values) 
  * from minN to maxN (even keeps Simpson valid). 
@@ -65,7 +90,7 @@ export function generateLogSpacedEvenCounts(minN, maxN, pointCount) {
   for (let pi = 0; pi < pointCount; pi++) {
     const perc = pi / (pointCount - 1)
     // points spread out logarithmically within range
-    const mappedPoint = minN * Math.pow(maxN / minX, perc)
+    const mappedPoint = minN * Math.pow(maxN / minN, perc)
     // rounded pnt
     const pointInteger = 2 * Math.round(mappedPoint / 2)
     
@@ -89,14 +114,14 @@ export function computeErrorCurve(problem, methodName, nValues) {
 }
 
 /**
- * Returns the n value where the error curve crosses a given tolerance.
+ * Returns the n value where the error curve crosses a given error threshold.
  * Interpolates on the log-log scale between the two curve points that straddle it (a straight line there, since error ~ n^-p).
- * Returns null if the curve never gets below the tolerance.
- * Searches linearly instead of binary search for safety, but it's cheap enough to run on every tolerance-slider tick.
+ * Returns null if the curve never gets below the error threshold.
+ * Searches linearly instead of binary search for safety, but it's cheap enough to run on every error threshold-slider tick.
  * 
  * @param {*} errorCurve - return object of computeErrorCurve()
  * @param {*} errorToBeat 
- * @returns {number|null} - the n value where the error curve crosses the tolerance, or null if not found
+ * @returns {number|null} - the n value where the error curve crosses the error threshold, or null if not found
  */
 export function findErrorCrossing(errorCurve, errorToBeat) {
   for (let i = 1; i < errorCurve.length; i++) {
@@ -124,10 +149,10 @@ export function findErrorCrossing(errorCurve, errorToBeat) {
  * @param {IntegrationProblem} problem
  * @param {string} methodName 
  * @param {number} errorToBeat - the error to beat
- * @param {number} maxN - optional, default 10000
+ * @param {number} maxN - optional, default 5000
  * @returns {number|null} - the smallest EVEN n whose error is below errorToBeat, or null if not found
  */
-export function findSmallestEvenCountLessThanErrorBruteForce(problem, methodName, errorToBeat, maxN = 10000) {
+export function findSmallestEvenCountLessThanErrorBruteForce(problem, methodName, errorToBeat, maxN = 5000) {
   const method = METHODS[methodName]
   const reasonCantEvaluate = method.getCantEvaluateReason(problem, 2)
   if (reasonCantEvaluate) return null

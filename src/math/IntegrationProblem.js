@@ -7,8 +7,10 @@
  *  functionLatex                  LaTeX for f(x)
  *  evaluateDerivative2ndFunction  (x) => y
  *  derivative2ndFunctionLatex     LaTeX for f''(x)
+ *  k2nd                           optional, default Infinity ("no guarantee"): bound K with |f''(x)| <= K on [a, b]
  *  evaluateDerivative4thFunction  (x) => y
  *  derivative4thFunctionLatex     LaTeX for f''''(x)
+ *  k4th                           optional, default Infinity ("no guarantee"): bound K with |f''''(x)| <= K on [a, b]
  *  intervalA/B                    interval [a, b] with a < b at which to calc the integral
  *  exactAnswer                    true value of the integral
  *  exactAnswerLatex               LaTeX representing the true answer
@@ -26,10 +28,10 @@ export class IntegrationProblem {
     // also, save time, just manually add K for now
     evaluateDerivative2ndFunction = (x) => {throw new IntegrationProblemError(id, 'evaluateDerivative2ndFunction not provided')},
     derivative2ndFunctionLatex,
-    k2nd,
+    k2nd = Infinity, // Infinity = "no finite bound known", which safely means "no guarantee"
     evaluateDerivative4thFunction = (x) => {throw new IntegrationProblemError(id, 'evaluateDerivative4thFunction not provided')},
     derivative4thFunctionLatex,
-    k4th,
+    k4th = Infinity,
     intervalA,
     intervalB,
     exactAnswer,
@@ -55,8 +57,8 @@ export class IntegrationProblem {
 
     Object.assign(this, {
       id, displayName, evaluateFunction, functionLatex,
-      evaluateDerivative2ndFunction, derivative2ndFunctionLatex,
-      evaluateDerivative4thFunction, derivative4thFunctionLatex,
+      evaluateDerivative2ndFunction, derivative2ndFunctionLatex, k2nd,
+      evaluateDerivative4thFunction, derivative4thFunctionLatex, k4th,
       intervalA, intervalB, evaluatedAtEndpoints,
       exactAnswer, exactAnswerLatex, 
       resultMult, resultLatex, yRangeOverride
@@ -106,7 +108,7 @@ export class IntegrationProblem {
   }
 }
 
-class IntegrationProblemError extends Error {
+export class IntegrationProblemError extends Error {
   constructor(problemOrID, msg, options) {
     const problem = problemOrID?.id && problemOrID || {id: problemOrID}
     msg = `IntegrationProblem ${problem.id}: ${msg}`
