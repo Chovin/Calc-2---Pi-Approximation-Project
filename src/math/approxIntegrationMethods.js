@@ -47,8 +47,8 @@ export const METHODS = {
       for (let i = 1; i <= n/2; i++) {
         // no brackets just to line it up nicely :3
         if (i !== n/2) 
-        sum += 4 * p.evaluateFunction(p.get2Xi_1(i, n))
         sum += 2 * p.evaluateFunction(p.get2Xi(i, n))
+        sum += 4 * p.evaluateFunction(p.get2Xi_1(i, n))
       }
       return (p.getDeltaX(n) / 3) * (
         p.evaluateFunction(p.intervalA) + 
