@@ -22,10 +22,10 @@ class ApproximateIntegrationMethod {
     canEvaluate = (n) => true,
   }) {
     if (typeof evaluateFunction !== 'function') {
-      throw new ApproximateIntegrationMethodError(id, `evaluateFunction must be a function for ${id}`)
+      throw new ApproximateIntegrationMethodError(id, `evaluateFunction must be a function`)
     }
     if (typeof errorBoundsFunction !== 'function') {
-      throw new ApproximateIntegrationMethodError(id, `errorBoundsFunction must be a function for ${id}`)
+      throw new ApproximateIntegrationMethodError(id, `errorBoundsFunction must be a function`)
     }
 
     evaluateFunction = (p, n) => {
@@ -54,11 +54,10 @@ class ApproximateIntegrationMethodError extends Error {
   }
 }
 
-class ApproximateIntegrationMethodCantEvaluateError extends Error {
+class ApproximateIntegrationMethodCantEvaluateError extends ApproximateIntegrationMethodError {
   constructor(method, n, options) {
-    msg = `ApproximateIntegrationMethodCantEvaluateError ${method.id} (on n = ${n}): ${method.cantEvaluateReason || 'no reason given'}`
-    super(msg, options)
+    const msg = `ApproximateIntegrationMethodCantEvaluateError ${method.id} (on n = ${n}): ${method.cantEvaluateReason || 'no reason given'}`
+    super(method, msg, options)
     this.name = this.constructor.name
-    this.method = method
   }
 }
