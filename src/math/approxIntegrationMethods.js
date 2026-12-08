@@ -18,6 +18,8 @@ export const METHODS = {
   trapezoidal: new ApproxIntegrationMethod({
     id: 'trapezoidal',
     displayName: 'Trapezoidal Rule',
+    getCantEvaluateReason: (p,n) => p.evaluatedAtEndpoints.some(v => !Number.isFinite(v)) ? 'Trapezoidal rule requires f(x) to be finite at the endpoints'
+      : null,
     evaluateFunction: (p, n) => {
       let sum = 0
       for (let i = 1; i <= n - 1; i++) {
@@ -37,12 +39,10 @@ export const METHODS = {
   simpsons: new ApproxIntegrationMethod({
     id: 'simpsons',
     displayName: 'Simpson\'s Rule',
-    canEvaluate: (n) => n % 2 === 0,
-    cantEvaluateReason: 'Simpson\'s rule requires n to be even',
+    getCantEvaluateReason: (p,n) => n % 2 !== 0 ? 'Simpson\'s rule requires n to be even' 
+      : p.evaluatedAtEndpoints.some(v => !Number.isFinite(v)) ? 'Simpson\'s rule requires f(x) to be finite at the endpoints'
+      : null,
     evaluateFunction: (p, n) => {
-      if (n % 2 !== 0) {
-        throw new ApproximateIntegrationMethodCantEvaluateError(METHODS.simpsons, n)
-      }
       let sum = 0
       for (let i = 1; i <= n/2; i++) {
         // no brackets just to line it up nicely :3

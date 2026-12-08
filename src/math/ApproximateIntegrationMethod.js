@@ -19,7 +19,7 @@ class ApproximateIntegrationMethod {
     functionLatex,
     errorBoundsFunction,
     errorBoundsFunctionLatex,
-    canEvaluate = (n) => true,
+    getCantEvaluateReason = (p, n) => null,
   }) {
     if (typeof evaluateFunction !== 'function') {
       throw new ApproximateIntegrationMethodError(id, `evaluateFunction must be a function`)
@@ -28,17 +28,20 @@ class ApproximateIntegrationMethod {
       throw new ApproximateIntegrationMethodError(id, `errorBoundsFunction must be a function`)
     }
 
-    evaluateFunction = (p, n) => {
-      if (!canEvaluate(n)) {
-        throw new ApproximateIntegrationMethodError(id, `cannot evaluate ${id} with n = ${n}`)
+    const justEvaluate = evaluateFunction
+    const checkAndEvaluate = (p, n) => {
+      const cantEvaluateReason = getCantEvaluateReason(p, n)
+      if (cantEvaluateReason) {
+        throw new ApproximateIntegrationMethodError(id, `cannot evaluate with n = ${n}: ${cantEvaluateReason}`)
       }
-      return evaluateFunction(p, n)
+      return justEvaluate(p, n)
     }
 
     Object.assign(this, {
-      id, displayName, evaluateFunction, functionLatex,
+      id, displayName, 
+      evaluateFunction: checkAndEvaluate, functionLatex,
       errorBoundsFunction, errorBoundsFunctionLatex, 
-      canEvaluate,
+      getCantEvaluateReason,
     })
     Object.freeze(this)
   }
