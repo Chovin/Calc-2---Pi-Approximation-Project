@@ -11,6 +11,7 @@ import ResultsSlide from './slides/ResultsSlide.vue'
 import ErrorSlide from './slides/ErrorSlide.vue'
 import TheorySlide from './slides/TheorySlide.vue'
 import TwistSlide from './slides/TwistSlide.vue'
+import ThanksSlide from './slides/ThanksSlide.vue'
 
 const SLIDE_COMPONENTS = {
   title: TitleSlide,
@@ -23,6 +24,7 @@ const SLIDE_COMPONENTS = {
   error: ErrorSlide,
   theory: TheorySlide,
   twist: TwistSlide,
+  thanks: ThanksSlide,
 }
 
 const deckElement = ref(null)

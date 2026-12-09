@@ -11,6 +11,7 @@ export const SLIDES = [
   { id: 'error', label: 'Error vs. n', showsSubintervalControl: true },
   { id: 'theory', label: 'Why Simpson should win', showsSubintervalControl: true },
   { id: 'twist', label: 'The twist', showsSubintervalControl: false },
+  { id: 'thanks', label: 'Thank you!', showsSubintervalControl: false },
 ]
 
 export const METHOD_COPY = {
