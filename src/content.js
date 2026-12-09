@@ -1,7 +1,7 @@
 // Words and labels for the presentation. Numbers never live here: they come from the math layer.
 
 export const SLIDES = [
-  { id: 'title', label: 'Title', showsSubintervalControl: false },
+  { id: 'title', label: 'Title', showsSubintervalControl: false, forceTheme: 'dark' },
   { id: 'pi', label: 'Pi estimation', showsSubintervalControl: false },
   { id: 'setup', label: 'The problem', showsSubintervalControl: true },
   { id: 'midpoint', label: 'Midpoint Rule', showsSubintervalControl: true, props: { methodName: 'midpoint' } },
@@ -11,7 +11,7 @@ export const SLIDES = [
   { id: 'error', label: 'Error vs. n', showsSubintervalControl: true },
   { id: 'theory', label: 'Why Simpson should win', showsSubintervalControl: true },
   { id: 'twist', label: 'The twist', showsSubintervalControl: false },
-  { id: 'thanks', label: 'Thank you!', showsSubintervalControl: false },
+  { id: 'thanks', label: 'Thank you!', showsSubintervalControl: false, forceTheme: 'dark' },
 ]
 
 export const METHOD_COPY = {

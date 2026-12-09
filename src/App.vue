@@ -67,7 +67,9 @@ function handleKeydown(keyboardEvent) {
 
 // light/dark theme is one attribute on <html>; the CSS variables for the rest
 watchEffect(() => {
-  if (typeof document !== 'undefined') document.documentElement.dataset.theme = deckState.isDarkTheme ? 'dark' : 'light'
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.theme = SLIDES[deckState.activeSlideIndex]?.forceTheme || deckState.isDarkTheme ? 'dark' : 'light'
+  }
 })
 
 onMounted(() => {
