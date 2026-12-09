@@ -142,6 +142,11 @@ button { font: inherit; color: inherit; }
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 
+.slide:has(.title-slide) {
+  /* padding-top: 0; */
+  padding-bottom: var(--control-bar-height);
+}
+
 /* ---------- panels, cards, stats ---------- */
 .panel {
   background: var(--surface);

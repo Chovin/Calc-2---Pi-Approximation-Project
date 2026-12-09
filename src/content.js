@@ -2,6 +2,7 @@
 
 export const SLIDES = [
   { id: 'title', label: 'Title', showsSubintervalControl: false },
+  { id: 'pi', label: 'Pi estimation', showsSubintervalControl: false },
   { id: 'setup', label: 'The problem', showsSubintervalControl: true },
   { id: 'midpoint', label: 'Midpoint Rule', showsSubintervalControl: true, props: { methodName: 'midpoint' } },
   { id: 'trapezoidal', label: 'Trapezoidal Rule', showsSubintervalControl: true, props: { methodName: 'trapezoidal' } },

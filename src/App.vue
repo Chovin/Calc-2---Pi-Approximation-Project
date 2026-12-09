@@ -4,6 +4,7 @@ import { SLIDES } from './content.js'
 import { deckState } from './store.js'
 import ControlBar from './components/ControlBar.vue'
 import TitleSlide from './slides/TitleSlide.vue'
+import PiSlide from './slides/PiSlide.vue'
 import SetupSlide from './slides/SetupSlide.vue'
 import MethodSlide from './slides/MethodSlide.vue'
 import ResultsSlide from './slides/ResultsSlide.vue'
@@ -13,6 +14,7 @@ import TwistSlide from './slides/TwistSlide.vue'
 
 const SLIDE_COMPONENTS = {
   title: TitleSlide,
+  pi: PiSlide,
   setup: SetupSlide,
   midpoint: MethodSlide,
   trapezoidal: MethodSlide,

@@ -5,6 +5,8 @@ import { problem } from '../store.js'
 import { buildFunctionCurvePathData } from '../math/plotGeometry.js'
 import { buildResultIntegralLatex } from '../equations.js'
 import MathEquation from '../components/MathEquation.vue'
+import titleSvg from '../assets/title3.svg'
+import piSvg from '../assets/pi.svg'
 
 defineProps({ slideIndex: { type: Number, required: true } })
 
@@ -18,39 +20,55 @@ const integralLatex = buildResultIntegralLatex(problem)
 </script>
 
 <template>
-  <div class="slide-inner">
-    <div class="slide-grid">
-      <div class="stack">
-        <h1 class="reveal" style="--i: 0">Estimating π</h1>
-        <h2 class="lede reveal" style="--i: 1">Using Methods from Calculus</h2>
-        <p class="lede reveal" style="--i: 3">Use the Midpoint, Trapezoidal, and Simpson's Rules with n = 10, 50, 100, 500 to estimate...</p>
-        <MathEquation class="reveal" style="--i: 2" :latex-source="integralLatex" />
-        <br>
-        <p class="lede reveal" style="--i: 3">By: Hannah, Kristian, Benjamin, Chovin</p>
-        <h3 class="muted reveal" style="--i: 4">Press → for next slide</h3>
-      </div>
-      <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" class="hero" role="img" aria-label="A semicircle drawing itself">
-        <path :d="areaPathData" class="title-area" />
-        <line :x1="scaleX(-1)" :x2="scaleX(1)" :y1="scaleY(0)" :y2="scaleY(0)" class="title-baseline" />
-        <path :d="curvePathData" pathLength="1" class="title-curve" />
-        <text :x="WIDTH / 2" :y="scaleY(0.38)" text-anchor="middle" class="area-label">area = π ⁄ 2</text>
-      </svg>
+  <div class="slide-inner title-slide">
+    <div class="graphic-stage">
+      <img
+        :src="titleSvg"
+        class="title-graphic is-top"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        :src="piSvg"
+        class="title-graphic is-bottom"
+        alt=""
+        aria-hidden="true"
+      />
     </div>
   </div>
 </template>
 
 <style scoped>
-.hero { width: 100%; height: auto; }
-.title-baseline { stroke: var(--text-muted); stroke-width: 1.5; }
-.title-curve { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.title-area { fill: var(--color-midpoint); opacity: 0; }
-.area-label { font-size: 30px; font-weight: 700; fill: var(--text); opacity: 0; }
-.slide.is-active .title-curve { stroke-dashoffset: 0; transition: stroke-dashoffset 1.7s ease 0.35s; }
-.slide.is-active .title-area { opacity: 0.22; transition: opacity 1s ease 1.8s; }
-.slide.is-active .area-label { opacity: 1; transition: opacity 0.8s ease 2.3s; }
-@media (prefers-reduced-motion: reduce) {
-  .title-curve { stroke-dashoffset: 0; }
-  .title-area { opacity: 0.22; }
-  .area-label { opacity: 1; }
+/* Overrides .slide-inner's margin: auto so the stage fills the full slide height */
+.title-slide {
+  height: 100%;
+  margin: 0 auto;
+}
+
+.graphic-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.title-graphic {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Ensures the SVG shrinks to fit whichever dimension (width or height) is tighter */
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.is-top {
+  top: 0;
+}
+
+.is-bottom {
+  bottom: 0;
 }
 </style>
